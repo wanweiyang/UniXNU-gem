@@ -1,0 +1,117 @@
+"schema_version" = 2
+
+# Lenovo ThinkBook Plus Gen 5 Hybrid Tab (TB610FU / "gem" / fastboot product gem_row_wifi), SM8475 (CapeP):
+# UniXNU format 2, macOS 27.3 (26C5035r). Derived from UniXNU-asphalt (Legion Y700 Gen 2 / TB320FC / SM8475).
+# dts/gem.dts was filled 2026-12-27 from the official ZUI 17.1.079 firmware: base DTB "CapeP SoC" (vendor_boot)
+# + dtbo overlay entry 16 "Cape QRD with PM8008" (reserved-memory, splash_region, elants_spi@0 touch).
+# Device facts confirmed (fastboot): boot_a/b 0x6000000, vendor_boot 0x6000000, dtbo 0x1800000,
+# super 0x300000000, userdata 0x37B18CE000 (256 GB SKU), A/B slots, unlocked.
+# Still to do: firmware (uefi-gem gemPkg) section is disabled/absent until gemPkg exists; DRAM banks assumed.
+
+["board"]
+"name" = "gem"
+"soc" = "SM8475"
+"description" = "Lenovo ThinkBook Plus Gen 5 Hybrid Tab (TB610FU)"
+"kit" = "gem"
+"soc_source" = "sm8475"
+"os_profile" = "macos-27.3-26C5035r"
+
+["kernel"]
+"defconfig" = "gem_macos_defconfig"
+"config_fragments" = ["arch:configs/common.config", "soc:configs/sm8475.config", "os:configs/macos.config"]
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+# Slice 0/1: gem_macos_defconfig (no UFS/storage archive yet). Once package/GemSourceStorage + package/GemUfs
+# exist (ported from asphalt/liuqin), switch to gem_macos_ufs_defconfig and the archive list below.
+"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "component:AppleKeyStoreState", "component:SoftwareAES"]
+
+["firmware"]
+# uefi-liuqin fork (wanweiyang/uefi-liuqin) with Platforms/Lenovo/gemPkg; built ok in CI (run 52132278601, DEBUG).
+"config" = "gem"
+"dsc" = "Platforms/Lenovo/gemPkg/gem.dsc"
+"fd" = "Build/gemPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+
+["firmware"."defines"]
+"ENABLE_SECUREBOOT" = "0"
+"MEMORY_PROTECTION" = "TRUE"
+"SHIP_MODE" = "FALSE"
+"DEVICE_MODEL" = "gem"
+"UNIXNU" = "1"
+"BUILDID_STRING" = "gem-el1-slice0"
+
+["payload"]
+"volume" = "GEMESP"
+"size_mib" = 160
+"loader" = "firmware"
+"title" = "macOS (native, EL1) ThinkBook Plus Gen 5 Tab"
+"timeout" = 10
+"panic_screen" = false
+# DRAM banks: stock /memory reg is an ABL placeholder; the 5-bank 12 GB QRD plan below (same as asphalt's 12 GB
+# unit) is assumed and must be confirmed on hardware in slice 0. XNU window = bank 0x900000000 + 6 GiB.
+"dram_size" = "0x180000000"
+# timebase: SM8475 generic counter is 19.2 MHz (soc.toml).
+"kernel_args" = ["-v", "vc-text=1", "serial=0", "debug=0x14e", "cpus=1", "kt_fixed_zones=240", "-no_slto_panic", "disable-watchdogd=1", "timebase-hz=19200000"]
+
+["payload.runtime"]
+"enabled" = false
+"userland_manifest" = "configs/userland.toml"
+
+["payload"."adt"]
+# Mac17,11 identity of the macOS profile (porting/macos.md).
+"chip_id" = "6050"
+"unique_chip_id" = "required"
+"packed_data_ramdisk" = true
+# Equal to dram_size: stock ramoops (0x9fe00000, 4 MiB) sits in bank0, outside the XNU window, so nothing is carved out.
+"owned_memory_size" = "0x180000000"
+
+["bootimg"]
+# "dtb" = "build/gem/gem.dtb"   # enable once the firmware preflight compiles the board DTB
+"embed_payload" = true
+
+["bootimg"."image"]
+# Boot header v4, same as liuqin/asphalt RAM-only fastboot boot images.
+"header_version" = 4
+"pagesize" = 4096
+"kernel_compression" = "none"
+"os_version" = "13.0.0"
+"os_patch_level" = "2024-06"
+"base" = "0x0"
+"kernel_offset" = "0x00008000"
+"ramdisk_offset" = "0x01000000"
+"tags_offset" = "0x00000100"
+
+["device_tree"]
+"source" = "device:dts/gem.dts"
+"include_dirs" = ["soc:dts"]
+
+["components"]
+"include" = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "GopFramebuffer", "AppleKeyStoreState", "SoftwareAES"]
+
+["adt"]
+["adt"."chosen"."u32"]
+"kernel-ctrr-to-be-enabled" = 0
+"display-scale" = 2
+"display-rotation" = 0
+["adt"."defaults"."u32"]
+"sleep-disabled" = 1
+"vmm-present" = 1
+["adt"."product"."string"]
+"artwork-display-gamut" = "sRGB"
+["adt"."buttons"."string"]
+"compatible" = "buttons"
+"device_type" = "buttons"
+["adt"."buttons"."strings"]
+"button-names" = ["hold", "voldown", "volup"]
+
+["package"]
+"unixnu" = "../UniXNU"
+["package"."defconfig"]
+"macos-27.3-26C5035r" = "gem_macos_defconfig"
+
+# Phase 2 root window (NOT written by any build step). Geometry of this tablet's `userdata` partition in
+# 4096-byte blocks must be derived from fastboot getvar partition-size:userdata (0x37B18CE000) once the
+# dual-system layout decision is made; the asphalt values below are placeholders only.
+[userdata]
+target_partition = "userdata"
+first_lba = 0
+last_lba = 8388607
+lba_bytes = 4096

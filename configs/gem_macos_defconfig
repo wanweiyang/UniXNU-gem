@@ -1,0 +1,23 @@
+# Lenovo ThinkBook Plus Gen 5 Hybrid Tab (gem, SM8475) - UniXNU macOS 27.3 (26C5035r) - slice 0: kernel only.
+# Derived from UniXNU-asphalt configs/gem_macos_defconfig (same SoC); storage/GPU/display archives are
+# intentionally not enabled until their gem-side drivers exist (package/GemSourceStorage, package/GemUfs).
+# Goal: XNU comes up at EL1 on the DT platform with the ArmCpu interrupt/timer provider and prints via
+# the DT panic region / vc-text; stops at "no root" (no storage yet).
+CONFIG_XNU_BUILD_ARCHIVES=y
+CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
+CONFIG_XNU_SOURCE_CORECRYPTO14=y
+CONFIG_XNU_SOURCE_PTHREAD=y
+CONFIG_XNU_KERNEL_CHAINED_FIXUPS=y
+CONFIG_XNU_DT_PANIC_REGION=y
+CONFIG_XNU_ARMVIRT_PLATFORM=n
+CONFIG_XNU_ARM_DT_PLATFORM=y
+CONFIG_XNU_ARMCPU=y
+CONFIG_XNU_ARM64_16K_PAGES=n
+CONFIG_XNU_NATIVE_RAM_BLOCK=n
+CONFIG_XNU_NATIVE_UFS=n
+CONFIG_XNU_NATIVE_ADRENO=n
+CONFIG_XNU_NATIVE_LEGACY_DISPLAY=n
+CONFIG_XNU_BOOT_PROGRESS=n
+CONFIG_XNU_SOURCE_STORAGE=n
+CONFIG_XNU_OWNER_ROOT_AUDIT=y
+CONFIG_XNU_OWNER_ROOT_TRUST=y

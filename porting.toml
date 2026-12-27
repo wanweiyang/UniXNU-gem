@@ -1,0 +1,138 @@
+schema_version = 1
+
+[device]
+name = "gem"
+soc = "SM8475"
+os_profile = "macos-27.3-26C5035r"
+summary = "Lenovo ThinkBook Plus Gen 5 Hybrid Tab (TB610FU, gem, SM8475): UniXNU macOS 27.3 bring-up scaffold derived from UniXNU-asphalt; no device-verified subsystem yet."
+
+[[area]]
+id = "configuration"
+status = "planned"
+components = ["ArmDTPlatform", "ArmCpu", "SoftwareAES", "AppleKeyStoreState"]
+paths = ["board.toml", "feeds.toml", "configs/**", "dts/**", "porting.toml"]
+inputs = ["SM8475 common pin (epiloguess/UniXNU-sm8475-common @ a8b37cd)", "UniXNU-asphalt board.toml/dts (same-SoC reference)", "this tablet's stock device tree (memory, reserved-memory, cpus, intc) - NOT YET COLLECTED"]
+configuration = ["board.toml declares SM8475 / macos-27.3-26C5035r / gem DEFCONFIG; dram_size + owned_memory_size are REQUIRED_* placeholders", "dts/gem.dts is a skeleton: only SoC-shared facts; all board ranges REQUIRED_*"]
+findings = ["Fastboot: gem_row_wifi, A/B slots, boot 0x6000000, vendor_boot 0x6000000, dtbo 0x1800000, super 0x300000000, userdata 0x37B18CE000, hwboardid SM8475_12+256_19", "M0 device dump (gem-port/dump): getprop, dumpsys input/display, platform_devices (cnss-qca6490, mdss, ufshc, dwc3, pmics, uart), reserved-memory node names (50)", "SELinux Enforcing + user build blocks /proc/device-tree property reads; fastbootd lacks fetch -> DT reg values (DRAM banks, reserved sizes, splash addr) still missing"]
+completion = ["board.toml and dts/gem.dts compile with dtc against sm8475.dtsi; no REQUIRED_* values remain; scripts/package.sh --check passes"]
+limits = ["DRAM bank layout is assumed (SM8475 12GB QRD 5-bank plan) - stock /memory reg is ABL placeholder, confirm in slice 0", "No UEFI package yet, so firmware step cannot run"]
+next_action = ["Build uefi-gem gemPkg (M2) from uefi-liuqin Platforms/Nothing/pongPkg + asphaltPkg reference", "GitHub Actions macOS runner: first kernel/payload compile after UniXNU main repo is available"]
+evidence = []
+
+[[area]]
+id = "firmware"
+status = "planned"
+components = ["DarwinBoot"]
+paths = ["board.toml [firmware]", "proprietary-files.txt", "scripts/extract-files.py", "uefi-gem overlay"]
+inputs = ["uefi-liuqin (AFRIOR/uefi-liuqin, Mu-Silicium fork) as the SM8475 base", "gem stock DTB + vendor firmware from the tablet's stock firmware archive or partition dump"]
+configuration = ["Create Platforms/Lenovo/gemPkg (DisplayDxe, UsbDeviceDxe, KeyInputDxe, BootMemoryDxe, DispccDxe) mirroring liuqinPkg/asphaltPkg", "Set board.toml [firmware] config/dsc/fd/packages and BUILDID_STRING"]
+procedure = ["Follow unixnu.com/zh/porting/uefi-firmware; boot the FD via fastboot boot payload and verify framebuffer/menu"]
+findings = ["asphaltPkg description says the firmware step is still unverified on asphalt hardware"]
+completion = ["gemPkg builds SILICIUM_UEFI.fd, enters UniXNU menu on device, publishes framebuffer"]
+limits = ["This is the largest unknown: new EDK2 platform package for a 14-inch 2880x1800 tablet", "No UART access path documented yet"]
+next_action = ["Diff liuqinPkg against pongPkg to list the minimal gemPkg driver set; check gem's panel/touch/PMIC from stock DTB"]
+evidence = []
+
+[[area]]
+id = "cpu"
+status = "planned"
+components = ["ArmDTPlatform", "ArmCpu"]
+paths = ["dts/gem.dts (cpus, intc, timer)", "package/*cpu*", "configs/gem_macos_defconfig"]
+inputs = ["SM8475: 1x Cortex-X2 + 3x Cortex-A710 + 4x Cortex-A510 (asphalt/liuqin use 8 cpus, GICv3, 19.2 MHz counter)"]
+configuration = ["Keep CONFIG_XNU_ARMCPU=y, timebase-hz=19200000; verify MPIDR affinity layout on gem stock DT"]
+procedure = ["Slice 0: XNU at EL1, vc-text console, stop at no root"]
+completion = ["All 8 CPUs online; timer/IPI work; kernel prints from DT platform"]
+limits = ["Untested: nothing has been booted on gem yet"]
+next_action = ["Check gem stock DT cpus{} against SM8475 reference"]
+evidence = []
+
+[[area]]
+id = "memory"
+status = "planned"
+components = []
+paths = ["dts/gem.dts (memory, reserved-memory)", "board.toml [payload] dram_size / owned_memory_size"]
+inputs = ["Stock /proc/device-tree memory@* banks and reserved-memory/* of THIS tablet (12 GB SKU expected)"]
+configuration = ["XNU window = largest hole-free DRAM bank; reserve the rest; keep stock ramoops out of reach"]
+procedure = ["Read stock DT on device; compute window excluding ramoops/splash; fill REQUIRED_* fields"]
+completion = ["dram_size and owned_memory_size filled and justified; reserved nodes match stock DT"]
+limits = ["DRAM bank layout unknown until device dump"]
+next_action = ["Dump /proc/device-tree/memory@* and reserved-memory from the tablet"]
+evidence = []
+
+[[area]]
+id = "storage"
+status = "planned"
+components = []
+paths = ["package/GemSourceStorage", "package/GemUfs", "configs/gem_macos_ufs_defconfig"]
+inputs = ["SM8475 UFS transport from asphalt (package/AsphaltUfs; GCC UFS block 0x87000, no ufs_mem_phy_gdsc, apps SMMU 0x15000000)", "liuqin full UFS/HFS route for a proven implementation"]
+configuration = ["Port asphalt UFS source-storage archive renamed for gem; or reuse liuqin's ShengUfs inside a dedicated GPT/hfs window"]
+procedure = ["Slice 2: UFS probe register survey on hardware, then root policy handoff"]
+completion = ["UFS capacity/GPT read correctly; root volume mounts; persistence across reboot"]
+limits = ["Do NOT touch userdata without an explicit decision; asphalt repo warns userdata write is destructive"]
+next_action = ["After slice 0 boots, adapt UFS probe and choose a dedicated test window"]
+evidence = []
+
+[[area]]
+id = "display"
+status = "planned"
+components = ["GopFramebuffer"]
+paths = ["uefi-gem gemPkg display drivers", "dts/gem.dts panel", "package/*Display*"]
+inputs = ["14.03-inch 2880x1800 panel (devcheck.app data; confirm from stock DT)", "GOP splash framebuffer carve-out address", "panel driver (likely BOE/CSOT/Tianma; unknown until DT dump)"]
+configuration = ["vc-text console on GOP framebuffer for slice 0", "Add display kext once UEFI GOP works"]
+procedure = ["Verify ABL splash region; GOP framebuffer handoff to DarwinBoot"]
+completion = ["Known frame with correct geometry; userland presentation"]
+limits = ["Panel/touch IC unknown; no display driver in gem scaffold"]
+next_action = ["Read stock DT panel/touch nodes and firmware names"]
+evidence = []
+
+[[area]]
+id = "input"
+status = "planned"
+components = []
+paths = ["package/*Touch*", "package/*Key*", "dts/gem.dts touch"]
+inputs = ["Touch IC + SPI/I2C bus + GPIOs from stock DT; liuqin uses touch-fw=0 for CSOT panels; sheng uses Novatek NT36532E", "Side keys via PMIC/SPMI as in liuqin KeyInputDxe"]
+configuration = ["Port matching touch driver (Novatek/Synaptics/FocalTech/Goodix unknown)"]
+procedure = ["Once display works, probe touch and map X/Y"]
+completion = ["Touch coordinates correct; keys work in UEFI menu"]
+limits = ["Input hardware unknown"]
+next_action = ["Dump touch node and /sys/bus/i2c/devices from tablet"]
+evidence = []
+
+[[area]]
+id = "gpu"
+status = "planned"
+components = []
+paths = ["migration/ NativeMetal", "Adreno730 support"]
+inputs = ["Adreno 730 (SM8475) - same GPU as liuqin/asphalt/yudi; NativeMetal V2 path proven on liuqin 8 GiB"]
+configuration = ["Slice 0/1 no GPU; enable after macOS userland boots"]
+procedure = ["Reuse liuqin NativeMetal V2 migration tree or newer Adreno740/AdrenoMetal as applicable"]
+completion = ["Metal acceleration and UI compositing"]
+limits = ["Depends on all previous slices"]
+next_action = ["Profile GPU bring-up effort from liuqin migration/ directory"]
+evidence = []
+
+[[area]]
+id = "network"
+status = "planned"
+components = []
+paths = ["dts/gem.dts wifi", "package/*Wifi*"]
+inputs = ["WiFi/BT combo chip of TB610FU (likely Qualcomm WCN6855/WCN6856 family; confirm via /sys or DT)"]
+configuration = ["Reuse liuqin wifi stack if same chip family"]
+procedure = ["After userland: probe PCIe WiFi, load firmware"]
+completion = ["WiFi associated, Bluetooth init"]
+limits = ["Chip model unknown"]
+next_action = ["Identify WiFi chip from stock DT or lspci/sysfs"]
+evidence = []
+
+[[area]]
+id = "packaging"
+status = "planned"
+components = ["XnuPrelink", "DarwinBoot"]
+paths = ["board.toml", "configs/**", ".github/workflows/**"]
+inputs = ["UniXNU main repo (clone pending: GitHub network throttled, ~25 KB/s)", "IPSW macOS 27.3 26C5035r (≈15 GB) for kernelcache/trustcache"]
+configuration = ["After filling board.toml: ./unixnu defconfig gem_defconfig -D ../UniXNU-gem, fetch, build kernel, build package, bootimg"]
+procedure = ["Prefer GitHub Actions macOS runner (framework provides macOS build workflow): host lacks Xcode and free disk is only ~15 GiB"]
+completion = ["images-macos-16k artifacts built; fastboot boot smoke test on gem"]
+limits = ["Host: macOS 26.3 with CLT only (no xcodebuild / iphoneos SDK), 8 GB RAM, ~15 GiB free disk", "IPSW + build artifacts need ~30-40 GiB; use GitHub Actions or external storage"]
+next_action = ["Decide build host: GitHub Actions (fork) vs external disk + Xcode install"]
+evidence = []
