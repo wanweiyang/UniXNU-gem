@@ -70,6 +70,7 @@
 ["bootimg"]
 "dtb" = "build/gem/gem.dtb"
 "embed_payload" = true
+"ramdisk_compression" = "uefi-chunks"
 
 ["bootimg"."image"]
 # Boot header v4, same as liuqin/asphalt RAM-only fastboot boot images.
