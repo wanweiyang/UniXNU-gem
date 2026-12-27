@@ -165,6 +165,7 @@ OSDefineOperatorMethods(IOBlockStorageDevice)
         ss_dir / "BootWatchdogPolicy.c",
         *([] if with_ufs else [ss_dir / "GemStoreStubs.c"]),
         ss_dir / "GemAesStatus.c",
+        ss_dir / "GemLinkStubs.c",
         verified_root / "src/verified_root.c",
         verified_root / "adapters/xnu_crypto.c",
         anchor,
