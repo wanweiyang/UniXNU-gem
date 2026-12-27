@@ -29,6 +29,7 @@
 "config" = "gem"
 "dsc" = "Platforms/Lenovo/gemPkg/gem.dsc"
 "fd" = "Build/gemPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+"preflight" = ["device:scripts/stage-gem-dtb.py"]
 "submodules" = ["Common/Mu", "Common/Mu_OEM_Sample", "Silicium-ACPI", "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl"]
 "patches" = ["Resources/MuPatches/AsmMacroLib.patch", "Resources/MuPatches/Auth-Service.patch", "Resources/MuPatches/Boot-Manager.patch", "Resources/MuPatches/Timer.patch", "Resources/MuPatches/Usb-Bus.patch"]
 "packages" = ["{tree}/drivers/DarwinBoot", "{uefi}", "{uefi}/Platforms/Lenovo", "{uefi}/Platforms/Nothing", "{tree}/package", "{edk2}", "{uefi}/Common/Mu", "{uefi}/Common/Mu_OEM_Sample", "{uefi}/Silicon/Qualcomm", "{uefi}/Silicon/Silicium", "{uefi}/Silicium-ACPI", "{uefi}/Silicium-ACPI/Platforms/Nothing", "{uefi}/Silicium-ACPI/Silicon/Qualcomm"]
@@ -67,7 +68,7 @@
 "owned_memory_size" = "0x180000000"
 
 ["bootimg"]
-# "dtb" = "build/gem/gem.dtb"   # enable once the firmware preflight compiles the board DTB
+"dtb" = "build/gem/gem.dtb"
 "embed_payload" = true
 
 ["bootimg"."image"]
