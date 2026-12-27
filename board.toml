@@ -70,7 +70,6 @@
 ["bootimg"]
 "dtb" = "build/gem/gem.dtb"
 "embed_payload" = true
-"ramdisk_compression" = "uefi-chunks"
 
 ["bootimg"."image"]
 # Boot header v4, same as liuqin/asphalt RAM-only fastboot boot images.
@@ -83,6 +82,8 @@
 "kernel_offset" = "0x00008000"
 "ramdisk_offset" = "0x01000000"
 "tags_offset" = "0x00000100"
+"ramdisk_compression" = "uefi-chunks"
+"ramdisk_max_bytes" = 100663296
 
 ["device_tree"]
 "source" = "device:dts/gem.dts"
