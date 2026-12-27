@@ -22,7 +22,7 @@
 "patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series", "device:patches/xnu/series"]
 # Slice 0/1: gem_macos_defconfig (no UFS/storage archive yet). Once package/GemSourceStorage + package/GemUfs
 # exist (ported from asphalt/liuqin), switch to gem_macos_ufs_defconfig and the archive list below.
-"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "component:AppleKeyStoreState", "component:SoftwareAES"]
+"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "build-gem-source-storage.py", "component:AppleKeyStoreState", "component:SoftwareAES"]
 
 ["firmware"]
 # uefi-liuqin fork (wanweiyang/uefi-liuqin) with Platforms/Lenovo/gemPkg; built ok in CI (run 52132278601, DEBUG).
