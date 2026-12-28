@@ -16,6 +16,8 @@
 - 固件源码提交：`wanweiyang/uefi-liuqin` main **`7cc31c5e55ad02dbc6669501c28eed99b8da79d4`**
   https://github.com/wanweiyang/uefi-liuqin/commit/7cc31c5e55ad02dbc6669501c28eed99b8da79d4
 - 证据照片/日志/补丁/脚本：本目录 `bringup-2026-12-28/`。
+- 完整对话（10:56–21:00 的真人消息与助手可见回复）、8 张用户原图与事件数据：
+  [`bringup-2026-12-28/conversation/README.md`](bringup-2026-12-28/conversation/README.md)。
 
 ## 一句话复盘：四个真实卡点
 
@@ -202,6 +204,8 @@ python3 pack_boot_image.py --original boot.img --fd SILICIUM_UEFI.fd --out boot-
 ## 附件索引
 
 `bringup-2026-12-28/`
+- `conversation/`：完整对话 `dialogue.md`、带工具调用的事件数据 `events.jsonl.gz`、
+  8 张用户原始图片 `attachments/`、README/metadata。内部 reasoning、system prompt 不收录。
 - `photos/`：截图（白带、SEC 色带、geometry 前后、异常寄存器、BdsArch 日志）。
 - `patches/gem-geomfix-smmuskip-noprobe-bdsfix.patch`：对应 uefi-liuqin 6 个改动文件 diff
   （与提交 `7cc31c5` 内容一致；该提交还改了 PORTING.md 文档）。

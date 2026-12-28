@@ -35,3 +35,10 @@ Release assets:
 - `SILICIUM_UEFI-bdsfix.fd` — 最终 UEFI FD（`31bd5db2…7b8d7`，3,145,728 B）
 - `gem-uefi-bringup-2026-12-28.tar.gz` — 全部阶段镜像、照片、补丁、脚本、日志、STATUS/HANDOFF 等完整材料
   （约 310 MiB，SHA-256 `e55f1b902c3b3473f593736656eb0bc58c32317785c01800da3bd6d111805638`）
+
+## 完整对话
+
+- `conversation/dialogue.md` — 主 session 的真人 user + 助手可见文字转录（10:56→21:00）。
+- `conversation/events.jsonl.gz` — 同 session 的 user/assistant text/tool-call、tool 结果、goal 事件（不含内部 reasoning）。
+- `conversation/attachments/` — 8 张用户原始图片。
+- `conversation/README.md`、`conversation/metadata.json` — 范围、统计与快照说明。
