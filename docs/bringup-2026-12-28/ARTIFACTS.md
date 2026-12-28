@@ -25,3 +25,13 @@
 所有 8 个阶段镜像与最终构建的 `SILICIUM_UEFI.fd` 在 GitHub Release 资产中。
 最终 `boot.img` SHA-256 = `3e49a6f2e347504dbf886d54b2d97000283abba1335523b970778a875a594c2b`。
 
+
+## GitHub Release
+
+Tag: [`gem-uefi-bringup-2026-12-28`](https://github.com/wanweiyang/UniXNU-gem/releases/tag/gem-uefi-bringup-2026-12-28)
+
+Release assets:
+- `boot-gem-geomfix-smmuskip-noprobe-bdsfix.img` — 最终可刷入 boot_a 的成功镜像（`3e49a6f2…a594c2b`）
+- `SILICIUM_UEFI-bdsfix.fd` — 最终 UEFI FD（`31bd5db2…7b8d7`，3,145,728 B）
+- `gem-uefi-bringup-2026-12-28.tar.gz` — 全部阶段镜像、照片、补丁、脚本、日志、STATUS/HANDOFF 等完整材料
+  （约 310 MiB，SHA-256 `e55f1b902c3b3473f593736656eb0bc58c32317785c01800da3bd6d111805638`）
