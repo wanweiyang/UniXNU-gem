@@ -37,7 +37,7 @@ feeds.toml          SoC 源（sm8475-common）pin
 configs/            gem_macos_defconfig / gem_macos_ufs_defconfig / userland.toml
 dts/gem.dts         设备树骨架（需按实机 /proc/device-tree 填内存、预留区、CPU、外设）
 porting.toml        移植记录（各子系统状态，全部 planned）
-docs/               硬件清单、移植路线图
+docs/               硬件清单、移植路线图、救砖踩坑记录
 ```
 
 ## 里程碑（详见 docs/01-port-plan.md）
