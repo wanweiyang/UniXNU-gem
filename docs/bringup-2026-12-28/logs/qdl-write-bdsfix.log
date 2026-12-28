@@ -1,0 +1,119 @@
+qdl version unknown-version
+20:48:00.110 DEBUG: no boot partition found
+20:48:00.116 USB: using out-chunk-size of 1048576
+20:48:00.116 INFO: Talking to device (PID 0x9008, serial: EFC1EC59)
+20:48:00.116 SAHARA: images:
+20:48:00.116 SAHARA:   13: ./evidence/fw/image/xbl_s_devprg_ns.melf
+20:48:00.116 SAHARA: RX: HELLO version: 0x3 compatible: 0x1 max_len: 1024 mode: 0
+20:48:00.116 SAHARA: TX: HELLO_RESP version: 0x2 compatible: 0x1 mode: 0
+20:48:00.119 SAHARA: RX: READ_DATA64 image: 13 offset: 0x0 length: 0x40
+20:48:00.119 SAHARA: sending ./evidence/fw/image/xbl_s_devprg_ns.melf (1583924 bytes)
+20:48:00.119 SAHARA: RX: READ_DATA64 image: 13 offset: 0x34 length: 0x40
+20:48:00.119 SAHARA: RX: READ_DATA64 image: 13 offset: 0x74 length: 0x16000
+20:48:00.125 SAHARA: RX: READ_DATA64 image: 13 offset: 0x16074 length: 0x280
+20:48:00.137 SAHARA: RX: READ_DATA64 image: 13 offset: 0x162f4 length: 0x40
+20:48:00.137 SAHARA: RX: READ_DATA64 image: 13 offset: 0x16328 length: 0x1a0
+20:48:00.137 SAHARA: RX: READ_DATA64 image: 13 offset: 0x422f4 length: 0x2ca0
+20:48:00.156 SAHARA: RX: READ_DATA64 image: 13 offset: 0x16ef4 length: 0x32c
+20:48:00.156 SAHARA: RX: READ_DATA64 image: 13 offset: 0x17af4 length: 0x2336c
+20:48:00.167 SAHARA: RX: READ_DATA64 image: 13 offset: 0x3ae60 length: 0x4b50
+20:48:00.169 SAHARA: RX: READ_DATA64 image: 13 offset: 0x3f9b0 length: 0x117c
+20:48:00.169 SAHARA: RX: READ_DATA64 image: 13 offset: 0x40b2c length: 0x4
+20:48:00.176 SAHARA: RX: READ_DATA64 image: 13 offset: 0x44f94 length: 0x40
+20:48:00.176 SAHARA: RX: READ_DATA64 image: 13 offset: 0x44fd4 length: 0x1c0
+20:48:00.176 SAHARA: RX: READ_DATA64 image: 13 offset: 0x107f94 length: 0x2bb0
+20:48:00.195 SAHARA: RX: READ_DATA64 image: 13 offset: 0x45f94 length: 0x2a000
+20:48:00.205 SAHARA: RX: READ_DATA64 image: 13 offset: 0x6ff94 length: 0x2a000
+20:48:00.215 SAHARA: RX: READ_DATA64 image: 13 offset: 0x99f94 length: 0x2a000
+20:48:00.225 SAHARA: RX: READ_DATA64 image: 13 offset: 0xc3f94 length: 0xd000
+20:48:00.229 SAHARA: RX: READ_DATA64 image: 13 offset: 0xd0f94 length: 0xf000
+20:48:00.233 SAHARA: RX: READ_DATA64 image: 13 offset: 0xdff94 length: 0x27000
+20:48:00.248 SAHARA: RX: READ_DATA64 image: 13 offset: 0x10ab44 length: 0x40
+20:48:00.248 SAHARA: RX: READ_DATA64 image: 13 offset: 0x10ab84 length: 0x188
+20:48:00.249 SAHARA: RX: READ_DATA64 image: 13 offset: 0x164b44 length: 0xff8
+20:48:00.260 SAHARA: RX: READ_DATA64 image: 13 offset: 0x10bb44 length: 0x2a000
+20:48:00.270 SAHARA: RX: READ_DATA64 image: 13 offset: 0x135b44 length: 0x1b7a8
+20:48:00.277 SAHARA: RX: READ_DATA64 image: 13 offset: 0x151b44 length: 0xb000
+20:48:00.279 SAHARA: RX: READ_DATA64 image: 13 offset: 0x15cb44 length: 0x7000
+20:48:00.286 SAHARA: RX: READ_DATA64 image: 13 offset: 0x165b3c length: 0x40
+20:48:00.286 SAHARA: RX: READ_DATA64 image: 13 offset: 0x165b7c length: 0x188
+20:48:00.287 SAHARA: RX: READ_DATA64 image: 13 offset: 0x181b3c length: 0xff8
+20:48:00.298 SAHARA: RX: READ_DATA64 image: 13 offset: 0x166ccc length: 0xcc
+20:48:00.298 SAHARA: RX: READ_DATA64 image: 13 offset: 0x166d98 length: 0x8804
+20:48:00.300 SAHARA: RX: READ_DATA64 image: 13 offset: 0x16f59c length: 0x3b10
+20:48:00.301 SAHARA: RX: READ_DATA64 image: 13 offset: 0x1730ac length: 0x3d78
+20:48:00.302 SAHARA: RX: READ_DATA64 image: 13 offset: 0x176e24 length: 0xa870
+20:48:00.309 SAHARA: RX: END_OF_IMAGE image: 13 status: 0x0 (success)
+20:48:00.309 SAHARA: RX: DONE status: 1 (complete)
+20:48:00.309 FIREHOSE: waiting for Firehose programmer...
+20:48:00.309 FIREHOSE: TX: <?xml version="1.0"?><data><configure MemoryName="ufs" MaxPayloadSizeToTargetInBytes="1048576" Verbose="0" ZlpAwareHost="1" SkipStorageInit="0"/></data>
+20:48:01.412 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Binary build date: May 13 2025 @ 17:31:00" /></data>
+20:48:01.412 FIREHOSE: LOG: INFO: Binary build date: May 13 2025 @ 17:31:00
+20:48:01.412 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Binary build date: May 13 2025 @ 17:31:00" /></data>
+20:48:01.412 FIREHOSE: LOG: INFO: Binary build date: May 13 2025 @ 17:31:00 
+20:48:01.412 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Chip serial num (0x0) Chip ID (0x0)" /></data>
+20:48:01.412 FIREHOSE: LOG: INFO: Chip serial num (0x0) Chip ID (0x0)
+20:48:01.412 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Supported Functions (15):" /></data>
+20:48:01.412 FIREHOSE: LOG: INFO: Supported Functions (15):
+20:48:01.413 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: program" /></data>
+20:48:01.413 FIREHOSE: LOG: INFO: program
+20:48:01.413 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: read" /></data>
+20:48:01.413 FIREHOSE: LOG: INFO: read
+20:48:01.413 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: nop" /></data>
+20:48:01.413 FIREHOSE: LOG: INFO: nop
+20:48:01.413 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: patch" /></data>
+20:48:01.413 FIREHOSE: LOG: INFO: patch
+20:48:01.413 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: configure" /></data>
+20:48:01.413 FIREHOSE: LOG: INFO: configure
+20:48:01.413 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: setbootablestoragedrive" /></data>
+20:48:01.413 FIREHOSE: LOG: INFO: setbootablestoragedrive
+20:48:01.413 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: erase" /></data>
+20:48:01.413 FIREHOSE: LOG: INFO: erase
+20:48:01.413 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: power" /></data>
+20:48:01.413 FIREHOSE: LOG: INFO: power
+20:48:01.414 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: firmwarewrite" /></data>
+20:48:01.414 FIREHOSE: LOG: INFO: firmwarewrite
+20:48:01.414 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: getstorageinfo" /></data>
+20:48:01.414 FIREHOSE: LOG: INFO: getstorageinfo
+20:48:01.414 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: benchmark" /></data>
+20:48:01.414 FIREHOSE: LOG: INFO: benchmark
+20:48:01.414 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: emmc" /></data>
+20:48:01.414 FIREHOSE: LOG: INFO: emmc
+20:48:01.414 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: ufs" /></data>
+20:48:01.414 FIREHOSE: LOG: INFO: ufs
+20:48:01.414 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: fixgpt" /></data>
+20:48:01.414 FIREHOSE: LOG: INFO: fixgpt
+20:48:01.414 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: getsha256digest" /></data>
+20:48:01.414 FIREHOSE: LOG: INFO: getsha256digest
+20:48:01.414 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: End of supported functions 15" /></data>
+20:48:01.414 FIREHOSE: LOG: INFO: End of supported functions 15
+20:48:01.517 FIREHOSE: TX: <?xml version="1.0"?><data><configure MemoryName="ufs" MaxPayloadSizeToTargetInBytes="1048576" Verbose="0" ZlpAwareHost="1" SkipStorageInit="0"/></data>
+20:48:01.517 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Calling handler for configure" /></data>
+20:48:01.517 FIREHOSE: LOG: INFO: Calling handler for configure
+20:48:01.518 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Storage type set to value UFS" /></data>
+20:48:01.518 FIREHOSE: LOG: INFO: Storage type set to value UFS
+20:48:01.518 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="ACK" MemoryName="UFS" MinVersionSupported="1" Version="1" MaxPayloadSizeToTargetInBytes="1048576" MaxPayloadSizeToTargetInBytesSupported="1048576" MaxXMLSizeInBytes="4096" DateTime="May 13 2025 - 17:31:00" /></data>
+20:48:01.622 FIREHOSE: accepted max payload size: 1048576
+20:48:01.622 FIREHOSE: TX: <?xml version="1.0"?><data><read SECTOR_SIZE_IN_BYTES="512" num_partition_sectors="1" physical_partition_number="0" start_sector="1"/></data>
+20:48:01.623 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Calling handler for read" /></data>
+20:48:01.623 FIREHOSE: LOG: INFO: Calling handler for read
+20:48:01.661 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="ERROR: sector size defined in XML (512) different from device sector size (4096)" /></data>
+20:48:01.661 FIREHOSE: LOG: ERROR: sector size defined in XML (512) different from device sector size (4096)
+20:48:01.661 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="NAK" rawmode="false" /></data>
+20:48:01.765 FIREHOSE: TX: <?xml version="1.0"?><data><read SECTOR_SIZE_IN_BYTES="4096" num_partition_sectors="1" physical_partition_number="0" start_sector="1"/></data>
+20:48:01.766 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Calling handler for read" /></data>
+20:48:01.766 FIREHOSE: LOG: INFO: Calling handler for read
+20:48:01.766 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="ACK" rawmode="true" /></data>
+20:48:01.766 FIREHOSE_RAW: RX: (buffer), 4096 bytes
+20:48:01.767 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="ACK" rawmode="false" /></data>
+20:48:01.872 FIREHOSE: detected sector size of: 4096
+20:48:01.872 FIREHOSE: TX: <?xml version="1.0"?><data><program SECTOR_SIZE_IN_BYTES="4096" num_partition_sectors="10105" physical_partition_number="4" start_sector="108422" filename="macos-bringup/boot-gem-geomfix-smmuskip-noprobe-bdsfix.img"/></data>
+20:48:01.873 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Calling handler for program" /></data>
+20:48:01.873 FIREHOSE: LOG: INFO: Calling handler for program
+20:48:01.873 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="ACK" rawmode="true" /></data>
+20:48:01.873 FIREHOSE_RAW: TX: macos-bringup/boot-gem-geomfix-smmuskip-noprobe-bdsfix.img, 41390080 bytes
+20:48:02.823 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="ACK" rawmode="false" /></data>
+20:48:02.823 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="ERROR: Trying to free an already freed buffer 0" /></data>
+20:48:02.823 FIREHOSE: LOG: ERROR: Trying to free an already freed buffer 0
+20:48:02.936 FIREHOSE: flashed "macos-bringup/boot-gem-geomfix-smmuskip-noprobe-bdsfix.img" successfully (39.5 MiB, 37.1 MiB/s)
+20:48:02.936 FIREHOSE: flashed 1 partition (39.5 MiB written in 2.6 s, 15.0 MiB/s)

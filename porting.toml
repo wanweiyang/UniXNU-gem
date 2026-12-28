@@ -4,7 +4,7 @@ schema_version = 1
 name = "gem"
 soc = "SM8475"
 os_profile = "macos-27.3-26C5035r"
-summary = "Lenovo ThinkBook Plus Gen 5 Hybrid Tab (TB610FU, gem, SM8475): UniXNU macOS 27.3 bring-up scaffold derived from UniXNU-asphalt; no device-verified subsystem yet."
+summary = "Lenovo ThinkBook Plus Gen 5 Hybrid Tab (TB610FU, gem, SM8475): UEFI path (BootShim -> SEC -> DXE -> BdsDxe -> BDS) reaches the UniXNU boot menu on device (2026-12-28); XNU and macOS installation not yet verified."
 
 [[area]]
 id = "configuration"
@@ -21,17 +21,17 @@ evidence = []
 
 [[area]]
 id = "firmware"
-status = "planned"
+status = "partial"
 components = ["DarwinBoot"]
 paths = ["board.toml [firmware]", "proprietary-files.txt", "scripts/extract-files.py", "uefi-gem overlay"]
 inputs = ["uefi-liuqin (AFRIOR/uefi-liuqin, Mu-Silicium fork) as the SM8475 base", "gem stock DTB + vendor firmware from the tablet's stock firmware archive or partition dump"]
 configuration = ["Create Platforms/Lenovo/gemPkg (DisplayDxe, UsbDeviceDxe, KeyInputDxe, BootMemoryDxe, DispccDxe) mirroring liuqinPkg/asphaltPkg", "Set board.toml [firmware] config/dsc/fd/packages and BUILDID_STRING"]
 procedure = ["Follow unixnu.com/zh/porting/uefi-firmware; boot the FD via fastboot boot payload and verify framebuffer/menu"]
-findings = ["asphaltPkg description says the firmware step is still unverified on asphalt hardware"]
+findings = ["2026-12-28 real-device: boot_a gzip(BootShim+FD)+DTB with gemPkg reaches UniXNU boot menu after fixing framebuffer geometry (2880x1800 PCD + SEC stride), bypassing ArmSmmuDetach (temporary), disabling GemIntfProbeDxe/GemDxeProbeDxe (unmapped 0xAE360AC MMIO abort / stale geometry), and adding standard BdsDxe to the FV (BdsArch Protocol not present previously).", "Source fixes pushed to wanweiyang/uefi-liuqin main commit 7cc31c5e55ad02dbc6669501c28eed99b8da79d4; full evidence/report docs/02-uefi-bringup-2026-12-28.md.", "Still open: XNU/DarwinBoot boot after the menu is not verified; ArmSmmuDetach is bypassed and must be implemented/validated; no UFS or macOS install."]
 completion = ["gemPkg builds SILICIUM_UEFI.fd, enters UniXNU menu on device, publishes framebuffer"]
-limits = ["This is the largest unknown: new EDK2 platform package for a 14-inch 2880x1800 tablet", "No UART access path documented yet"]
-next_action = ["Diff liuqinPkg against pongPkg to list the minimal gemPkg driver set; check gem's panel/touch/PMIC from stock DTB"]
-evidence = []
+limits = ["ArmSmmuDetach in PlatformInitialize is temporarily bypassed on gem; restoring/validating it is TODO", "GemIntfProbeDxe/GemDxeProbeDxe are disabled diagnostics; reintroduce only after fixing their assumptions", "FV space is nearly full; see report", "No UART access path documented yet"]
+next_action = ["Select the default macOS entry at the UniXNU menu and capture the next DarwinBoot/XNU evidence", "Then restore a proper ArmSmmuDetach implementation before continuing to storage/macOS install"]
+evidence = ["docs/02-uefi-bringup-2026-12-28.md", "docs/bringup-2026-12-28/ARTIFACTS.md", "docs/bringup-2026-12-28/photos/2026-12-28-geomfix-stage0-readable.jpg", "docs/bringup-2026-12-28/photos/2026-12-28-geomfix-smmuskip-exception.jpg", "docs/bringup-2026-12-28/photos/2026-12-28-dxe-bdsarch-missing-log.jpg"]
 
 [[area]]
 id = "cpu"

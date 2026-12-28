@@ -1,0 +1,40 @@
+qdl version unknown-version
+20:48:02.957 DEBUG: no boot partition found
+20:48:02.962 USB: using out-chunk-size of 1048576
+20:48:02.962 INFO: Talking to device (PID 0x9008, serial: EFC1EC59)
+20:48:02.962 SAHARA: images:
+20:48:02.962 SAHARA:   13: ./evidence/fw/image/xbl_s_devprg_ns.melf
+20:48:04.052 SAHARA: TX: HELLO_RESP version: 0x2 compatible: 0x1 mode: 0
+20:48:04.053 SAHARA: device is already in Firehose mode, skipping
+20:48:04.053 FIREHOSE: waiting for Firehose programmer...
+20:48:04.053 FIREHOSE: TX: <?xml version="1.0"?><data><configure MemoryName="ufs" MaxPayloadSizeToTargetInBytes="1048576" Verbose="0" ZlpAwareHost="1" SkipStorageInit="0"/></data>
+20:48:05.134 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="ERROR: Failed to run the last command -1" /></data>
+20:48:05.134 FIREHOSE: LOG: ERROR: Failed to run the last command -1
+20:48:05.237 FIREHOSE: TX: <?xml version="1.0"?><data><configure MemoryName="ufs" MaxPayloadSizeToTargetInBytes="1048576" Verbose="0" ZlpAwareHost="1" SkipStorageInit="0"/></data>
+20:48:05.238 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Calling handler for configure" /></data>
+20:48:05.238 FIREHOSE: LOG: INFO: Calling handler for configure
+20:48:05.238 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Storage type set to value UFS" /></data>
+20:48:05.238 FIREHOSE: LOG: INFO: Storage type set to value UFS
+20:48:05.238 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="ACK" MemoryName="UFS" MinVersionSupported="1" Version="1" MaxPayloadSizeToTargetInBytes="1048576" MaxPayloadSizeToTargetInBytesSupported="1048576" MaxXMLSizeInBytes="4096" DateTime="May 13 2025 - 17:31:00" /></data>
+20:48:05.342 FIREHOSE: accepted max payload size: 1048576
+20:48:05.343 FIREHOSE: TX: <?xml version="1.0"?><data><read SECTOR_SIZE_IN_BYTES="512" num_partition_sectors="1" physical_partition_number="0" start_sector="1"/></data>
+20:48:05.343 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Calling handler for read" /></data>
+20:48:05.343 FIREHOSE: LOG: INFO: Calling handler for read
+20:48:05.343 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="ERROR: sector size defined in XML (512) different from device sector size (4096)" /></data>
+20:48:05.343 FIREHOSE: LOG: ERROR: sector size defined in XML (512) different from device sector size (4096)
+20:48:05.343 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="NAK" rawmode="false" /></data>
+20:48:05.447 FIREHOSE: TX: <?xml version="1.0"?><data><read SECTOR_SIZE_IN_BYTES="4096" num_partition_sectors="1" physical_partition_number="0" start_sector="1"/></data>
+20:48:05.448 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Calling handler for read" /></data>
+20:48:05.448 FIREHOSE: LOG: INFO: Calling handler for read
+20:48:05.448 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="ACK" rawmode="true" /></data>
+20:48:05.448 FIREHOSE_RAW: RX: (buffer), 4096 bytes
+20:48:05.448 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="ACK" rawmode="false" /></data>
+20:48:05.552 FIREHOSE: detected sector size of: 4096
+20:48:05.552 FIREHOSE: TX: <?xml version="1.0"?><data><power value="reset" DelayInSeconds="10"/></data>
+20:48:05.553 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Calling handler for power" /></data>
+20:48:05.553 FIREHOSE: LOG: INFO: Calling handler for power
+20:48:05.553 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: Will issue reset/power off 10000000 useconds, if this hangs check if watchdog is enabled" /></data>
+20:48:05.553 FIREHOSE: LOG: INFO: Will issue reset/power off 10000000 useconds, if this hangs check if watchdog is enabled
+20:48:05.553 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><log value="INFO: bsp_target_reset() 1" /></data>
+20:48:05.553 FIREHOSE: LOG: INFO: bsp_target_reset() 1
+20:48:05.553 FIREHOSE: RX: <?xml version="1.0" encoding="UTF-8" ?><data><response value="ACK" rawmode="false" /></data>

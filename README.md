@@ -4,8 +4,11 @@ UniXNU（UEFI 引导 + 补丁 XNU 内核，在非 Apple ARM64 设备上原生运
 **联想 ThinkBook Plus Gen 5 Hybrid Tab（TB610FU，代号 `gem`，fastboot product `gem_row_wifi`，高通 SM8475 / 骁龙 8+ Gen 1）**
 的设备仓库。
 
-> 状态：**阶段 0（脚手架）**。仓库由同 SoC 同厂商的 `UniXNU-asphalt`（拯救者 Y700 二代 TB320FC / SM8475）改写而来，
-> 设备专属硬件字段（DRAM 布局、预留内存、splash 区域、UEFI 包、触摸/显示等）标注为 `REQUIRED_*`，必须用本机取证数据填实。
+> 状态（2026-12-28）：**UEFI → UniXNU 启动菜单已在 TB610FU 真机打通**。从 `boot_a` 启动走过
+> BootShim → SEC → DXE → 标准 BdsDxe → BDS 并显示 UniXNU 启动菜单；完整过程、证据照片、补丁和复现步骤见
+> [`docs/02-uefi-bringup-2026-12-28.md`](docs/02-uefi-bringup-2026-12-28.md)。
+> **macOS/XNU 内核启动和 macOS 安装尚未验证；没有写 macOS 分区。**
+> 仓库其余设备字段仍以 `REQUIRED_*` 标注，未确认的子系统不要当成已验证。
 
 ## 已确认的设备事实（来自 fastboot / getprop）
 
@@ -13,7 +16,7 @@ UniXNU（UEFI 引导 + 补丁 XNU 内核，在非 Apple ARM64 设备上原生运
 |---|---|
 | 型号 / 代号 | TB610FU / `gem`（fastboot `product: gem_row_wifi`） |
 | SoC | SM8475（骁龙 8+ Gen 1，`ro.board.platform=taro`），Adreno 730 |
-| 屏幕 | 14" 1800×2880 @60Hz（HDR10/10+/DV，420 nits，320dpi）；MDP `ae00000` + DSI0 `ae94000`/PHY `ae94400`；背光 `panel0-backlight`（面板 IC 待确认） |
+| 屏幕 | 14" 2880×1800 @60Hz（1440×1800×2 双 DSI；Android 用户态报 1800×2880）；MDP `ae00000` + DSI0 `ae94000`/PHY `ae94400`；背光 `panel0-backlight` |
 | 触摸 / 笔 | **Elan SPI 触摸**（`spi0.0` @ `990000.spi`，驱动 `elants_spi`，`elan_ktf`；原始 X 0–2596 / Y 0–4071，10 指）+ `ElanPen` 手写笔 |
 | 内存 / 存储 | 12 GB（hwboardid `SM8475_12+256_19`）/ 256 GB UFS（`1d84000.ufshc`；`userdata` 0x37B18CE000），A/B 双槽 |
 | 无线 / 电源 | WiFi/BT **QCA6490**（`b0000000.qcom,cnss-qca6490`）；PMIC 套件 pmk8350/pm8350/pm8350b/pm8350c/pm8450 |

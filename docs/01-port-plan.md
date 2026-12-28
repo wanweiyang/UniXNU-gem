@@ -1,5 +1,8 @@
 # gem（TB610FU）UniXNU macOS 27.3 移植路线图（01-port-plan）
 
+> 2026-12-28 进展：M2 UEFI→BDS→UniXNU 菜单已实机打通，见 [`02-uefi-bringup-2026-12-28.md`](02-uefi-bringup-2026-12-28.md)。以下计划保留作早期记录。
+
+
 目标：在联想 ThinkBook Plus Gen 5 Hybrid Tab（TB610FU / gem / SM8475）上原生运行 macOS 27.3（26C5035r，XNU 12377 系）。
 
 ## 参考路线（按相关度排序）
